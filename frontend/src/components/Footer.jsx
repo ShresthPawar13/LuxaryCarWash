@@ -45,7 +45,7 @@ export default function Footer() {
             </p>
             <p className="flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0 text-[#0b2d6b]" />
-              +91 98765 43210
+              +91 89505 67688
             </p>
             <p className="flex items-center gap-2">
               <Clock className="h-4 w-4 shrink-0 text-[#0b2d6b]" />

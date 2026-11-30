@@ -201,7 +201,7 @@ export default function AuthModal({ isOpen, onClose }) {
                     required
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 8950567688"
                     className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pr-4 pl-10 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0b2d6b] focus:bg-white focus:outline-none"
                   />
                 </div>

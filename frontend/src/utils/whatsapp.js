@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "919876543210";
+export const WHATSAPP_NUMBER = "+918950567688";
 
 export function buildWhatsAppBookingUrl({
   selectedPackages = [],
