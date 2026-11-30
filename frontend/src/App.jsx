@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import {
   MessageCircle,
@@ -37,6 +37,20 @@ const QUICK_ANSWERS = [
   },
 ];
 
+const readStoredCart = (key) => {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return { packages: [], addons: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      packages: Array.isArray(parsed.packages) ? parsed.packages : [],
+      addons: Array.isArray(parsed.addons) ? parsed.addons : [],
+    };
+  } catch {
+    return { packages: [], addons: [] };
+  }
+};
+
 export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -47,10 +61,70 @@ export default function App() {
   const [supportSent, setSupportSent] = useState(false);
   const [sendingSupport, setSendingSupport] = useState(false);
 
-  const [selectedPackages, setSelectedPackages] = useState([]);
-  const [selectedAddons, setSelectedAddons] = useState([]);
-
   const { user } = useAuth();
+  const userId = user?.id || user?._id || null;
+  const activeCartKey = userId ? `dsp_cart_${userId}` : "dsp_cart_guest";
+
+  const [selectedPackages, setSelectedPackages] = useState(
+    () => readStoredCart("dsp_cart_guest").packages
+  );
+  const [selectedAddons, setSelectedAddons] = useState(
+    () => readStoredCart("dsp_cart_guest").addons
+  );
+
+  const prevKeyRef = useRef(activeCartKey);
+
+  // Switch & sync cart whenever the logged-in account changes (login / logout)
+  useEffect(() => {
+    const prevKey = prevKeyRef.current;
+
+    if (prevKey !== activeCartKey) {
+      if (userId && prevKey === "dsp_cart_guest") {
+        // User just logged in: merge any guest items with their saved account cart
+        const guestCart = readStoredCart("dsp_cart_guest");
+        const accountCart = readStoredCart(activeCartKey);
+
+        const mergedPackages = [...accountCart.packages];
+        guestCart.packages.forEach((gPkg) => {
+          const existing = mergedPackages.find((p) => p.id === gPkg.id);
+          if (existing) {
+            existing.qty += gPkg.qty;
+          } else {
+            mergedPackages.push(gPkg);
+          }
+        });
+
+        const mergedAddons = [...accountCart.addons];
+        guestCart.addons.forEach((gAddon) => {
+          if (!mergedAddons.some((a) => a.id === gAddon.id)) {
+            mergedAddons.push(gAddon);
+          }
+        });
+
+        localStorage.removeItem("dsp_cart_guest");
+        localStorage.setItem(
+          activeCartKey,
+          JSON.stringify({ packages: mergedPackages, addons: mergedAddons })
+        );
+        setSelectedPackages(mergedPackages);
+        setSelectedAddons(mergedAddons);
+      } else {
+        // User logged out (or switched accounts): load the target cart cleanly
+        const nextCart = readStoredCart(activeCartKey);
+        setSelectedPackages(nextCart.packages);
+        setSelectedAddons(nextCart.addons);
+      }
+      prevKeyRef.current = activeCartKey;
+    }
+  }, [activeCartKey, userId]);
+
+  // Persist current cart changes to the active user's localStorage key
+  useEffect(() => {
+    localStorage.setItem(
+      activeCartKey,
+      JSON.stringify({ packages: selectedPackages, addons: selectedAddons })
+    );
+  }, [selectedPackages, selectedAddons, activeCartKey]);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -95,6 +169,10 @@ export default function App() {
 
   const handleBookingSubmit = (bookingPayload) => {
     console.log("DSP Booking Payload:", bookingPayload);
+    // Clear active user's cart after booking is submitted
+    setSelectedPackages([]);
+    setSelectedAddons([]);
+    localStorage.removeItem(activeCartKey);
   };
 
   const cartCount =
