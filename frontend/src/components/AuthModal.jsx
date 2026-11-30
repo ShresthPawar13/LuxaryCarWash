@@ -1,5 +1,6 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { X, Mail, Lock, User, Phone, Sparkles } from "lucide-react";
+import { GoogleLogin } from "@react-oauth/google";
 import { useAuth } from "../context/AuthContext";
 
 export default function AuthModal({ isOpen, onClose }) {
@@ -20,6 +21,32 @@ export default function AuthModal({ isOpen, onClose }) {
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     setError("");
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential: credentialResponse.credential }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Google sign-in failed");
+      }
+
+      saveAuth(data.token, data.user);
+      setFormData({ name: "", email: "", phone: "", password: "" });
+      onClose();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -77,12 +104,40 @@ export default function AuthModal({ isOpen, onClose }) {
           </h2>
           <p className="mt-1 text-sm text-slate-500">
             {isLogin
-              ? "Sign in to track your washes and unlock your free wash."
+              ? "Sign in with Google or email to track your washes and unlock your free wash."
               : "Register to save your contact details and track wash rewards."}
           </p>
         </div>
 
-        <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+        {error && (
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700">
+            {error}
+          </div>
+        )}
+
+        {/* Google OAuth Button */}
+        <div className="flex justify-center">
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={() => setError("Google Sign-In was cancelled or failed.")}
+            theme="outline"
+            size="large"
+            shape="pill"
+            text="continue_with"
+            width="360"
+          />
+        </div>
+
+        {/* Divider */}
+        <div className="relative my-4 flex items-center">
+          <div className="grow border-t border-slate-200" />
+          <span className="mx-3 shrink text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            or continue with email
+          </span>
+          <div className="grow border-t border-slate-200" />
+        </div>
+
+        <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
           <button
             type="button"
             onClick={() => {
@@ -112,12 +167,6 @@ export default function AuthModal({ isOpen, onClose }) {
             Sign Up
           </button>
         </div>
-
-        {error && (
-          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700">
-            {error}
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {!isLogin && (
