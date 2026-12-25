@@ -17,15 +17,19 @@ export default function Navbar({ cartCount, onOpenCart, onOpenAuth }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
       {/* Clean Top Announcement Bar */}
-      <div className="border-b border-slate-100 bg-sky-50/90 px-4 py-1.5 text-center text-xs font-medium text-slate-700">
+      <div className="border-b border-slate-100 bg-sky-50/90 px-3 py-1.5 text-center text-[11px] font-medium text-slate-700 sm:px-4 sm:text-xs">
         Doorstep Car &amp; Bike Wash + Sanitization &bull; Serving Pune &amp; PCMC &bull; 6th Wash Free
       </div>
 
       {/* Main Navigation Row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="#" aria-label="Doorstep Sanitization Providers Home" className="shrink-0">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
+        <a
+          href="#"
+          aria-label="Doorstep Sanitization Providers Home"
+          className="min-w-0 shrink overflow-hidden"
+        >
           <DspLogo variant="compact" />
         </a>
 
@@ -41,7 +45,7 @@ export default function Navbar({ cartCount, onOpenCart, onOpenAuth }) {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           {/* Customer Auth Pill / Login Button */}
           {user ? (
             <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1.5 pr-2 pl-3.5 sm:flex">
@@ -72,10 +76,11 @@ export default function Navbar({ cartCount, onOpenCart, onOpenAuth }) {
           {/* Unified Service Cart Button */}
           <button
             onClick={onOpenCart}
-            className="relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#0b2d6b] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-sky-700 sm:px-5 sm:text-sm"
+            aria-label="Service Cart"
+            className="relative inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0b2d6b] px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-sky-700 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
           >
             <ShoppingBag className="h-4 w-4 shrink-0" />
-            <span>Service Cart</span>
+            <span className="hidden sm:inline">Service Cart</span>
             {cartCount > 0 && (
               <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-lime-400 px-1.5 text-[11px] font-extrabold text-[#0b2d6b]">
                 {cartCount}
@@ -86,7 +91,8 @@ export default function Navbar({ cartCount, onOpenCart, onOpenAuth }) {
           {/* Mobile Hamburger Menu */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
+            aria-label="Toggle Menu"
+            className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 sm:p-2 lg:hidden"
           >
             {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -117,7 +123,10 @@ export default function Navbar({ cartCount, onOpenCart, onOpenAuth }) {
                   </p>
                 </div>
                 <button
-                  onClick={() => { logout(); setMenuOpen(false); }}
+                  onClick={() => {
+                    logout();
+                    setMenuOpen(false);
+                  }}
                   className="rounded-lg bg-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700"
                 >
                   Logout
@@ -125,7 +134,10 @@ export default function Navbar({ cartCount, onOpenCart, onOpenAuth }) {
               </div>
             ) : (
               <button
-                onClick={() => { setMenuOpen(false); onOpenAuth(); }}
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenAuth();
+                }}
                 className="mt-2 flex items-center justify-center gap-2 rounded-full border border-[#0b2d6b] py-2.5 text-sm font-bold text-[#0b2d6b]"
               >
                 <User className="h-4 w-4" />

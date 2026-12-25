@@ -22,6 +22,8 @@ import Footer from "./components/Footer";
 import { buildWhatsAppBookingUrl } from "./utils/whatsapp";
 import { useAuth } from "./context/AuthContext";
 
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 const QUICK_ANSWERS = [
   {
     q: "How does the 6th Wash Free offer work?",
@@ -213,7 +215,7 @@ export default function App() {
     e.preventDefault();
     setSendingSupport(true);
     try {
-      await fetch("http://localhost:5000/api/enquiries", {
+      await fetch(`${API_BASE}/api/enquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
