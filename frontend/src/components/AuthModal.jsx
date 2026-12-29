@@ -99,7 +99,7 @@ export default function AuthModal({ isOpen, onClose }) {
         <div className="mb-5">
           <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-[#0b2d6b]">
             <Sparkles className="h-3.5 w-3.5 text-sky-600" />
-            DSP Loyalty Club — 6th Wash Free
+            CleanerBuddy Loyalty Club — 6th Wash Free
           </div>
           <h2 className="text-xl font-extrabold text-[#0b2d6b]">
             {isLogin ? "Welcome Back" : "Create Your Account"}

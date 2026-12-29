@@ -7,12 +7,12 @@ export default function WorkflowSection() {
     {
       icon: MapPin,
       title: "Doorstep convenience",
-      desc: "No detours or waiting at a wash centre — we clean right at your parking spot.",
+      desc: "No detours or waiting at a wash centre — we clean right at your parking spot or rooftop.",
     },
     {
       icon: Sparkles,
-      title: "Service choices",
-      desc: "Choose a quick express exterior wash, bike spa, or deep cabin sanitization.",
+      title: "Simple flat pricing",
+      desc: "₹400 for any car, ₹89 for any bike, and ₹999 for rooftop solar panel cleaning.",
     },
     {
       icon: MessageSquareCheck,
@@ -34,10 +34,10 @@ export default function WorkflowSection() {
             Simple as 1–2–3
           </span>
           <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-            How DSP Doorstep Care Works
+            How CleanerBuddy Doorstep Care Works
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Booking your doorstep wash &amp; sanitization takes just a few moments.
+            Booking your doorstep wash &amp; solar cleaning takes just a few moments.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export default function WorkflowSection() {
               The easier way to wash
             </span>
             <h3 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              Why choose Doorstep Sanitization Providers?
+              Why choose CleanerBuddy?
             </h3>
             <p className="mt-2 text-sm text-slate-600">
               Convenience, hygiene, and showroom shine at the heart of every visit.

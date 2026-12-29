@@ -1,14 +1,13 @@
 import { motion } from "framer-motion";
 import { Target, Compass, CheckCircle2, Clock, Navigation, ExternalLink } from "lucide-react";
-import DspLogo from "./DspLogo";
 import { SERVICE_AREAS } from "../data/servicesData";
 
 export default function AboutSection({ onOpenCart }) {
   const objectives = [
-    "Specialize in doorstep snow-foam car washing, bike spa, and interior cabin sanitization.",
-    "Provide rooftop solar panel cleaning plus sofa shampooing & residential sanitization under Others.",
+    "Specialize in doorstep snow-foam car washing (₹400), bike washing (₹89), and interior cabin sanitization.",
+    "Provide spot-free rooftop solar panel cleaning (₹999) for homes, villas, and housing societies.",
     "Follow a documented 6-point pre-wash and post-wash quality inspection on every visit.",
-    "Build lasting customer trust through transparent ₹ pricing, monthly plans, and 6th-wash-free rewards.",
+    "Build lasting customer trust through flat, transparent ₹ pricing and 6th-wash-free rewards.",
   ];
 
   return (
@@ -22,9 +21,13 @@ export default function AboutSection({ onOpenCart }) {
             transition={{ duration: 0.5 }}
             className="flex flex-col items-center justify-center rounded-[28px] border border-slate-200 bg-white p-8 shadow-sm lg:col-span-5"
           >
-            <DspLogo variant="full" />
+            <img
+              src="/images/CleanerBuddy.jpeg"
+              alt="CleanerBuddy - Professional Cleaning Services"
+              className="h-auto w-full max-w-[260px] object-contain"
+            />
             <p className="mt-4 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
-              Cars • Bikes • Solar Panels • Sofas &amp; Others
+              Cars • Bikes • Solar Panels
             </p>
           </motion.div>
 
@@ -36,24 +39,23 @@ export default function AboutSection({ onOpenCart }) {
             className="lg:col-span-7"
           >
             <span className="text-xs font-extrabold uppercase tracking-widest text-sky-700">
-              About Doorstep Sanitization Providers (DSP)
+              About CleanerBuddy
             </span>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Showroom Vehicle Care &amp; Sanitization at Your Doorstep
+              Showroom Vehicle Care &amp; Solar Cleaning at Your Doorstep
             </h2>
 
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              <strong>Doorstep Sanitization Providers (DSP)</strong> is a dedicated
-              doorstep car and bike washing, detailing, and sanitization company
-              built to make vehicle maintenance effortless. From family cars and
-              SUVs to sports cars, scooties, and superbikes, you get a spa-grade
-              foam wash right at your parking spot.
+              <strong>CleanerBuddy</strong> is a dedicated doorstep car and bike
+              washing, detailing, and solar panel cleaning company built to make
+              maintenance effortless. From family cars and SUVs to scooties and
+              bikes, you get a spa-grade foam wash right at your parking spot.
             </p>
 
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Alongside our core vehicle packages, DSP also offers spot-free
-              Solar Panel Cleaning and Sofa &amp; Home Sanitization services—all
-              bookable together in one combined cart.
+              Alongside our flat-rate vehicle packages, CleanerBuddy also offers
+              spot-free Solar Panel Cleaning—all bookable together in one
+              combined cart.
             </p>
 
             <ul className="mt-6 space-y-2.5">
@@ -78,9 +80,9 @@ export default function AboutSection({ onOpenCart }) {
             </div>
             <h3 className="mt-5 text-xl font-extrabold text-slate-900">Our Vision</h3>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-              To become India’s most trusted doorstep car &amp; bike washing, solar
-              care, and sanitization brand—recognized for consistent quality,
-              water-smart practices, and transparent pricing.
+              To become India’s most trusted doorstep car &amp; bike washing and
+              solar care brand—recognized for consistent quality, water-smart
+              practices, and transparent pricing.
             </p>
           </div>
 
@@ -90,9 +92,9 @@ export default function AboutSection({ onOpenCart }) {
             </div>
             <h3 className="mt-5 text-xl font-extrabold text-slate-900">Our Mission</h3>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-              To deliver professional vehicle cleaning, solar panel efficiency care,
-              and upholstery hygiene using modern equipment, safe pH-neutral
-              products, and skilled technicians right at your doorstep.
+              To deliver professional vehicle cleaning and solar panel efficiency
+              care using modern equipment, safe pH-neutral products, and skilled
+              technicians right at your doorstep.
             </p>
           </div>
         </div>
@@ -109,10 +111,10 @@ export default function AboutSection({ onOpenCart }) {
                   Find us on Google Maps
                 </span>
                 <h3 className="mt-1.5 text-2xl font-extrabold text-slate-900">
-                  DSP Doorstep Coverage &amp; Hub
+                  CleanerBuddy Doorstep Coverage &amp; Hub
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  We bring our mobile washing &amp; sanitization setup directly to residential societies, apartments, and office parking lots across Pune &amp; PCMC.
+                  We bring our mobile washing &amp; solar cleaning setup directly to residential societies, apartments, and office parking lots across Pune &amp; PCMC.
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -150,7 +152,7 @@ export default function AboutSection({ onOpenCart }) {
 
             <div className="min-h-[300px] border-t border-slate-200 bg-slate-100 lg:col-span-6 lg:border-t-0 lg:border-l">
               <iframe
-                title="DSP Pune Service Coverage Map"
+                title="CleanerBuddy Pune Service Coverage Map"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=73.7600%2C18.4500%2C73.9600%2C18.5900&layer=mapnik&marker=18.5204%2C73.8567"
                 className="h-full min-h-[320px] w-full border-0"
                 loading="lazy"

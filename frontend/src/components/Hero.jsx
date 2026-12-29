@@ -43,7 +43,7 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        {/* Left Car & Bike Focused Copy */}
+        {/* Left Car, Bike & Solar Focused Copy */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -55,7 +55,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#0b2d6b] shadow-2xs"
           >
             <Sparkles className="h-3.5 w-3.5 text-lime-600" />
-            Doorstep Car &amp; Bike Wash · Solar &amp; Sofa Sanitization
+            Doorstep Car &amp; Bike Wash · Solar Panel Cleaning
           </motion.div>
 
           <motion.h1
@@ -72,17 +72,16 @@ export default function Hero() {
             variants={itemVariants}
             className="mt-3 text-lg font-bold text-sky-700 sm:text-xl"
           >
-            Doorstep Car &amp; Bike Wash + Sanitization in Pune.
+            Doorstep Car &amp; Bike Wash + Solar Cleaning in Pune.
           </motion.p>
 
           <motion.p
             variants={itemVariants}
             className="mt-4 max-w-xl text-base leading-relaxed text-slate-600"
           >
-            <strong>Doorstep Sanitization Providers (DSP)</strong> brings professional
-            snow-foam car &amp; bike washing, interior cabin detailing, and
-            anti-bacterial sanitization right to your parking spot — plus rooftop
-            solar panel &amp; sofa cleaning services.
+            <strong>CleanerBuddy</strong> brings professional snow-foam car &amp;
+            bike washing, interior cabin detailing, and anti-bacterial sanitization
+            right to your parking spot — plus rooftop solar panel cleaning services.
           </motion.p>
 
           <motion.div
@@ -106,7 +105,7 @@ export default function Hero() {
               href="#packages"
               className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-bold text-slate-800 shadow-2xs transition hover:border-[#0b2d6b] hover:text-[#0b2d6b]"
             >
-              Car &amp; Bike Packages
+              Car, Bike &amp; Solar Packages
               <ArrowDown className="h-4 w-4" />
             </motion.a>
           </motion.div>
@@ -116,13 +115,13 @@ export default function Hero() {
             className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700"
           >
             <span className="flex items-center gap-1.5">
-              <Check className="h-4 w-4 stroke-[2.5] text-lime-600" /> Family &amp; Sports Cars
+              <Check className="h-4 w-4 stroke-[2.5] text-lime-600" /> All Cars · ₹400
             </span>
             <span className="flex items-center gap-1.5">
-              <Check className="h-4 w-4 stroke-[2.5] text-lime-600" /> Scooty &amp; Sports Bikes
+              <Check className="h-4 w-4 stroke-[2.5] text-lime-600" /> All Bikes &amp; Scooties · ₹89
             </span>
             <span className="flex items-center gap-1.5">
-              <Check className="h-4 w-4 stroke-[2.5] text-lime-600" /> Solar &amp; Sofa Care
+              <Check className="h-4 w-4 stroke-[2.5] text-lime-600" /> Solar Panel Cleaning · ₹999
             </span>
           </motion.div>
         </motion.div>
@@ -155,13 +154,13 @@ export default function Hero() {
           >
             <img
               src="/images/bike-washing-1.jpg"
-              alt="Doorstep Bike Spa & Chain Care"
+              alt="Doorstep Bike & Scooty Wash"
               className="h-28 w-full object-cover"
             />
             <div className="flex items-center gap-2 bg-white px-3 py-2">
               <Bike className="h-4 w-4 shrink-0 text-[#0b2d6b]" />
               <span className="text-[11px] font-extrabold text-slate-900">
-                Scooty &amp; Sports Bike Spa
+                Bike &amp; Scooty Wash · ₹89
               </span>
             </div>
           </motion.div>

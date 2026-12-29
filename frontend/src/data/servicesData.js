@@ -5,199 +5,74 @@
 
 export const CAR_PACKAGES = [
   {
-    id: "car-family-express",
+    id: "car-standard-wash",
     category: "Car",
-    tag: "Family Car & Hatchback",
-    name: "Express Family Car Wash",
-    description:
-      "Fast doorstep exterior snow-foam wash for daily hatchbacks & family sedans to remove dust and road grime right in your parking spot.",
-    price: "₹400",
-    numericPrice: 400,
-    billing: "/ One-time service",
-    duration: "30–40 mins",
-    image:
-      "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80",
-    features: [
-      "High-pressure water rinse",
-      "pH-neutral snow foam & hand scrubbing",
-      "Tyre & alloy wheel arch cleaning",
-      "Exterior glass & mirror wipe",
-      "Microfiber drying & tyre polish",
-    ],
-  },
-  {
-    id: "car-suv-standard",
-    category: "Car",
-    tag: "SUV & Sedan · Most Popular",
+    tag: "All Cars · Doorstep Service",
     featured: true,
-    name: "Standard Car & SUV Sanitization",
+    name: "Complete Car Wash & Sanitization",
     description:
-      "Complete inside-and-out care for family SUVs & sedans combining exterior snow foam wash with interior vacuuming and cabin sanitization.",
+      "Flat-rate doorstep car wash for all hatchbacks, sedans, SUVs & luxury cars—combining snow foam exterior wash, interior vacuuming, and cabin sanitization.",
     price: "₹400",
     numericPrice: 400,
-    billing: "/ One-time service",
-    duration: "45–55 mins",
+    billing: "/ Flat rate for any car",
+    duration: "40–50 mins",
     image:
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",
     features: [
-      "External thick snow foam wash",
-      "Interior deep vacuum & cabin sanitization",
-      "Floor mat & boot cleaning",
-      "Dashboard & ORVM mirror polish",
-      "Tyre scrubbing, dressing & fresh fragrance",
-    ],
-  },
-  {
-    id: "car-sports-detail",
-    category: "Car",
-    tag: "Sports & Luxury Detailing",
-    name: "Sports & Luxury Car Ceramic Spa",
-    description:
-      "Showroom-grade detailing for sports cars and luxury vehicles with scratch-free two-bucket foam wash, wax sealant, and leather care.",
-    price: "₹400",
-    numericPrice: 400,
-    billing: "/ Detailing session",
-    duration: "75–90 mins",
-    image:
-      "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=80",
-    features: [
-      "Scratch-free pH-neutral snow foam & two-bucket wash",
-      "Carnauba / hydrophobic spray sealant gloss",
-      "Leather seat conditioning & cockpit sanitization",
-      "Alloy barrel & brake-dust decontamination",
-      "Streak-free glass & exhaust tip polish",
+      "High-pressure rinse & thick snow foam wash",
+      "Interior vacuuming & cabin sanitization",
+      "Floor mat & dashboard wipe with matte polish",
+      "Tyre, alloy wheel & wheel arch cleaning",
+      "Streak-free glass, mirror wipe & microfiber drying",
     ],
   },
 ];
 
 export const BIKE_PACKAGES = [
   {
-    id: "bike-scooty-express",
+    id: "bike-standard-wash",
     category: "Bike",
-    tag: "Scooty",
-    name: "Express Scooty Wash",
-    description:
-      "Quick doorstep snow-foam wash for daily scooties to remove dust, mud, and road grime right in your parking spot.",
-    price: "₹89",
-    numericPrice: 89,
-    billing: "/ One-time service",
-    duration: "25–30 mins",
-    image: "/images/scooty.avif",
-    features: [
-      "High-pressure water rinse",
-      "pH-neutral snow foam & soft mitt wash",
-      "Footboard, mudguard & alloy cleaning",
-      "Visor, console & mirror streak-free wipe",
-      "Microfiber drying & tyre polish",
-    ],
-  },
-  {
-    id: "bike-normal-standard",
-    category: "Bike",
-    tag: "Bike · Most Popular",
+    tag: "All Bikes & Scooties",
     featured: true,
-    name: "Standard Bike Spa & Chain Care",
+    name: "Complete Bike & Scooty Wash",
     description:
-      "Complete doorstep care for daily commuter & street bikes combining snow foam wash, engine degreasing, chain lube, and handlebar sanitization.",
+      "Flat-rate doorstep snow-foam wash for all scooties, commuter bikes, and sports bikes right in your parking spot.",
     price: "₹89",
     numericPrice: 89,
-    billing: "/ One-time service",
-    duration: "40–45 mins",
+    billing: "/ Flat rate for any bike",
+    duration: "25–35 mins",
     image:
       "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=900&q=80",
     features: [
-      "Thick snow foam bath & hand wash",
-      "Chain cleaning & anti-fling lubrication",
-      "Engine fins & exhaust surface degreasing",
-      "Handlebar, tank, seat & switch sanitization",
-      "Matte/gloss body & tyre dressing",
-    ],
-  },
-  {
-    id: "bike-sports-detail",
-    category: "Bike",
-    tag: "Sports Bike",
-    name: "Sports Bike Detailing & Wax Coat",
-    description:
-      "Precision detailing for faired sports bikes with fairing-safe foam wash, chain degrease/lube, and hydrophobic gloss protection.",
-    price: "₹89",
-    numericPrice: 89,
-    billing: "/ Detailing session",
-    duration: "55–65 mins",
-    image:
-      "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80",
-    features: [
-      "Fairing-safe pH-neutral snow foam & microfiber wash",
-      "Full O-ring chain degreasing & ceramic chain lube",
-      "Radiator grill, swingarm & alloy detailing",
-      "Hydrophobic spray wax & matte/gloss protection",
-      "Helmet visor & cockpit sanitization included",
+      "High-pressure water rinse & snow foam wash",
+      "Footboard, mudguard & alloy cleaning",
+      "Engine exterior & exhaust dust removal",
+      "Visor, console & mirror streak-free wipe",
+      "Microfiber drying & tyre polish",
     ],
   },
 ];
 
 export const SOLAR_PACKAGES = [
   {
-    id: "solar-residential",
+    id: "solar-standard-cleaning",
     category: "Solar",
-    tag: "Home Rooftop Solar",
-    name: "Residential Solar Panel Wash",
+    tag: "Rooftop Solar Cleaning",
+    featured: true,
+    name: "Solar Panel Deep Cleaning",
     description:
-      "De-ionized water & soft non-abrasive brush cleaning for home rooftop solar panels to boost power generation efficiency.",
+      "De-ionized water & soft non-abrasive brush cleaning for residential and society rooftop solar panels to boost power generation efficiency.",
     price: "₹999",
     numericPrice: 999,
-    billing: "/ Up to 5 kW System",
-    duration: "40–50 mins",
-    image:
-      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80",
+    billing: "/ Cleaning visit",
+    duration: "45–60 mins",
+    image: "/images/Solar-Panel-Washing.jpg",
     features: [
       "Mineral-free purified water rinse (zero water spots)",
       "Soft anti-scratch microfiber solar brush scrub",
       "Bird-dropping, pollen & dust film removal",
-      "Frame & mounting rail visual dirt check",
-      "Increases sunlight absorption up to 20–25%",
-    ],
-  },
-  {
-    id: "solar-society-commercial",
-    category: "Solar",
-    tag: "Housing Society · Most Popular",
-    featured: true,
-    name: "Society & Villa Solar Maintenance",
-    description:
-      "Complete multi-panel rooftop cleaning for bungalows, housing societies, and commercial rooftops with streak-free squeegee finish.",
-    price: "₹999",
-    numericPrice: 999,
-    billing: "/ 6 kW – 15 kW System",
-    duration: "60–90 mins",
-    image:
-      "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80",
-    features: [
-      "Full rooftop array purified-water wash",
-      "Non-abrasive telescopic soft-bristle cleaning",
-      "Stubborn grime & hard-dust edge removal",
+      "Frame & mounting rail dirt wipe-down",
       "Streak-free silicone wiper drying",
-      "Before & after panel cleanliness photo report",
-    ],
-  },
-  {
-    id: "solar-amc-plan",
-    category: "Solar",
-    tag: "Quarterly Efficiency Plan",
-    name: "Solar Quarterly Cleaning Subscription",
-    description:
-      "Scheduled doorstep solar panel cleaning so your rooftop solar plant runs at peak output through summer and winter.",
-    price: "₹999",
-    numericPrice: 999,
-    billing: "/ Cleaning visit",
-    duration: "Quarterly scheduled visits",
-    image:
-      "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=900&q=80",
-    features: [
-      "Complete Doorstep Solar Panel Wash",
-      "Purified spot-free water & soft brush care",
-      "Automatic quarterly reminder & priority slot",
-      "Ideal for independent houses & societies",
     ],
   },
 ];
@@ -241,8 +116,7 @@ export const ADDON_SERVICES = [
     desc: "Spot-free purified water rinse for residential solar panels alongside your vehicle wash visit.",
     price: "₹999",
     numericPrice: 999,
-    image:
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80",
+    image: "/images/Solar-Panel-Washing.jpg",
   },
 ];
 
@@ -286,7 +160,7 @@ export const SERVICE_AREAS = [
 export const FAQS = [
   {
     q: "What doorstep services does CleanerBuddy specialize in?",
-    a: "CleanerBuddy specializes in doorstep Car Washing (₹400), Bike Spa (₹89), and Solar Panel Cleaning (₹999) across Pune & PCMC.",
+    a: "CleanerBuddy specializes in doorstep Car Washing (₹400), Bike Wash (₹89), and Solar Panel Cleaning (₹999) across Pune & PCMC.",
   },
   {
     q: "Do you bring your own water, foam, and equipment?",

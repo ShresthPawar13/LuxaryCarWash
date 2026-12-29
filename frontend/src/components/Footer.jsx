@@ -4,10 +4,6 @@ import {
   MapPin,
   Mail,
   Globe,
-  Facebook,
-  Instagram,
-  Youtube,
-  Linkedin,
 } from "lucide-react";
 import { buildWhatsAppBookingUrl } from "../utils/whatsapp";
 
@@ -15,6 +11,47 @@ const PHONE_DISPLAY = "+91 98765 43210"; // Replace with client's real number
 const PHONE_RAW = "919876543210";        // Replace with client's real number (no + or spaces)
 const EMAIL = "contact@cleanerbuddy.in"; // Replace with client's real email
 const WEBSITE = "cleanerbuddy.in";
+
+const SOCIAL_LINKS = [
+  {
+    label: "Facebook",
+    href: "#",
+    svg: (
+      <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "Instagram",
+    href: "#",
+    svg: (
+      <svg className="h-4 w-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.75" className="fill-current stroke-none" />
+      </svg>
+    ),
+  },
+  {
+    label: "YouTube",
+    href: "#",
+    svg: (
+      <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2C2 9 2 12 2 12s0 3 .4 4.8a2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2c.4-1.8.4-4.8.4-4.8s0-3-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "LinkedIn",
+    href: "#",
+    svg: (
+      <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6.9 8.6a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM5.4 10h3v9.2h-3V10Zm5 0h2.9v1.3h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v4.8h-3v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-3V10Z" />
+      </svg>
+    ),
+  },
+];
 
 export default function Footer({ onOpenCart }) {
   return (
@@ -60,19 +97,14 @@ export default function Footer({ onOpenCart }) {
 
             {/* Social Media Square Icons */}
             <div className="flex items-center gap-2 pt-1">
-              {[
-                { icon: Facebook, label: "Facebook", href: "#" },
-                { icon: Instagram, label: "Instagram", href: "#" },
-                { icon: Youtube, label: "YouTube", href: "#" },
-                { icon: Linkedin, label: "LinkedIn", href: "#" },
-              ].map(({ icon: Icon, label, href }) => (
+              {SOCIAL_LINKS.map(({ label, href, svg }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
                   className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 text-white transition hover:bg-white/25"
                 >
-                  <Icon className="h-4 w-4" />
+                  {svg}
                 </a>
               ))}
               <a
@@ -85,7 +117,7 @@ export default function Footer({ onOpenCart }) {
             </div>
           </div>
 
-          {/* Column 2: Doorstep Services (No Home Cleaning) */}
+          {/* Column 2: Doorstep Services */}
           <div>
             <h4 className="mb-4 text-sm font-extrabold tracking-wide text-white">
               Doorstep Services
@@ -136,7 +168,7 @@ export default function Footer({ onOpenCart }) {
                 </a>
               </li>
               <li>
-                <a href="#faq" className="transition hover:text-white hover:underline">
+                <a href="#faqs" className="transition hover:text-white hover:underline">
                   FAQs
                 </a>
               </li>

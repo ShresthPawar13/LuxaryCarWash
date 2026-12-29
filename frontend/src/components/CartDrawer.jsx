@@ -64,31 +64,49 @@ export default function CartDrawer({
     );
   };
 
+  // Parameter names now match buildWhatsAppBookingUrl in utils/whatsapp.js
   const whatsappUrl = buildWhatsAppBookingUrl({
     selectedPackages,
-    addons: selectedAddons,
-    totalAmount: grandTotal,
-    customerName,
-    itemDetails,
+    selectedAddons,
+    name: customerName,
+    note: itemDetails,
     address,
     mapsLink,
     date,
     timeSlot,
   });
 
-  const handleCheckoutClick = () => {
+const handleCheckoutClick = () => {
+    // 1. Build the URL RIGHT NOW while cart items still exist
+    const url = buildWhatsAppBookingUrl({
+      selectedPackages,
+      selectedAddons,
+      name: customerName,
+      note: itemDetails,
+      address,
+      mapsLink,
+      date,
+      timeSlot,
+    });
+
+    // 2. Open WhatsApp immediately in a new tab with the full cart message
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    // 3. Clear the cart shortly after WhatsApp opens
     if (onBookingSubmit) {
-      onBookingSubmit({
-        selectedPackages,
-        selectedAddons,
-        totalAmount: grandTotal,
-        customerName,
-        itemDetails,
-        address,
-        mapsLink,
-        date,
-        timeSlot,
-      });
+      setTimeout(() => {
+        onBookingSubmit({
+          selectedPackages,
+          selectedAddons,
+          totalAmount: grandTotal,
+          customerName,
+          itemDetails,
+          address,
+          mapsLink,
+          date,
+          timeSlot,
+        });
+      }, 150);
     }
   };
 
@@ -116,10 +134,10 @@ export default function CartDrawer({
                 </div>
                 <div>
                   <h3 className="text-base font-extrabold text-slate-900">
-                    Your DSP Service Cart
+                    Your CleanerBuddy Cart
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Bundle Car, Bike &amp; Home services in one booking
+                    Bundle Car, Bike &amp; Solar Cleaning in one booking
                   </p>
                 </div>
               </div>
@@ -145,7 +163,7 @@ export default function CartDrawer({
                       Your service cart is empty
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
-                      Add Car, Bike, or Home Cleaning packages on the page, or message us directly on WhatsApp below.
+                      Add Car, Bike, or Solar Cleaning packages on the page, or message us directly on WhatsApp below.
                     </p>
                   </div>
                 ) : (
@@ -175,7 +193,7 @@ export default function CartDrawer({
                           </p>
                         </div>
 
-                        {/* Quantity Controls for Multiple Vehicles / Rooms */}
+                        {/* Quantity Controls for Multiple Vehicles / Units */}
                         <div className="flex items-center gap-1.5">
                           <button
                             onClick={() => onUpdatePackageQty(pkg.id, -1)}
@@ -229,7 +247,7 @@ export default function CartDrawer({
                 )}
               </div>
 
-              {/* Customer, Vehicles/Home & Slot Details */}
+              {/* Customer, Vehicles & Slot Details */}
               <div className="space-y-3 border-t border-slate-100 pt-5">
                 <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   Booking &amp; Slot Details
@@ -248,11 +266,11 @@ export default function CartDrawer({
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-700">
-                      Vehicles / Home Note
+                      Vehicle / Solar Note
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. Creta + Activa + 5kW Solar / Sofa"
+                      placeholder="e.g. Creta + Activa + 5kW Solar"
                       value={itemDetails}
                       onChange={(e) => setItemDetails(e.target.value)}
                       className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0b2d6b] focus:outline-none"
@@ -348,18 +366,16 @@ export default function CartDrawer({
                 </div>
               )}
 
-              <motion.a
+              <motion.button
+                type="button"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
                 onClick={handleCheckoutClick}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-700"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-emerald-600 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-700"
               >
                 <MessageCircle className="h-5 w-5" />
                 Send Booking on WhatsApp ↗
-              </motion.a>
+              </motion.button>
             </div>
           </motion.div>
         </motion.div>

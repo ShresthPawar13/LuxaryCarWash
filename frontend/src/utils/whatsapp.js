@@ -1,60 +1,57 @@
-export const WHATSAPP_NUMBER = "+918950567688";
+export const WHATSAPP_NUMBER = "917219879502"; 
 
 export function buildWhatsAppBookingUrl({
   selectedPackages = [],
-  addons = [],
-  totalAmount = 0,
-  customerName = "",
-  itemDetails = "",
-  address = "",
-  mapsLink = "",
+  selectedAddons = [],
+  name = "",
+  note = "",
   date = "",
   timeSlot = "",
+  address = "",
+  mapsLink = "",
 } = {}) {
-  if (selectedPackages.length === 0 && addons.length === 0 && !customerName) {
-    const defaultMsg =
-      "Hello Doorstep Sanitization Providers (DSP)! ✨\nI would like to book a doorstep Car / Bike Wash or Home Cleaning & Sanitization service. Please share available slots.";
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMsg)}`;
-  }
+  const lines = [];
 
-  const lines = [
-    "Hello *Doorstep Sanitization Providers (DSP)*! ✨",
-    "I would like to confirm my doorstep booking:",
-    "",
-  ];
+  lines.push("Hi *CleanerBuddy*! I would like to book the following service(s):");
+  lines.push("");
+
+  let total = 0;
 
   if (selectedPackages.length > 0) {
     lines.push("*Selected Packages:*");
     selectedPackages.forEach((pkg) => {
-      const qtyText = pkg.qty > 1 ? ` x${pkg.qty}` : "";
-      lines.push(
-        `  • [${pkg.category}] ${pkg.name}${qtyText} — ₹${(
-          pkg.numericPrice * pkg.qty
-        ).toLocaleString("en-IN")}`
-      );
+      const qty = pkg.qty || 1;
+      const subtotal = (pkg.numericPrice || 0) * qty;
+      total += subtotal;
+      lines.push(`• ${pkg.name} (x${qty}) — ₹${subtotal.toLocaleString("en-IN")}`);
     });
+    lines.push("");
   }
 
-  if (addons.length > 0) {
+  if (selectedAddons.length > 0) {
     lines.push("*Selected Add-ons:*");
-    addons.forEach((item) => {
-      lines.push(`  • ${item.title} (${item.price})`);
+    selectedAddons.forEach((addon) => {
+      total += addon.numericPrice || 0;
+      lines.push(`• ${addon.title} — ₹${(addon.numericPrice || 0).toLocaleString("en-IN")}`);
     });
+    lines.push("");
   }
 
-  if (totalAmount > 0) {
-    lines.push("", `*Estimated Total:* ₹${totalAmount.toLocaleString("en-IN")}`);
+  if (total > 0) {
+    lines.push(`*Estimated Total:* ₹${total.toLocaleString("en-IN")}`);
+    lines.push("");
   }
 
-  lines.push("");
-  if (customerName) lines.push(`*Name:* ${customerName}`);
-  if (itemDetails) lines.push(`*Vehicle / Home Details:* ${itemDetails}`);
-  if (date) lines.push(`*Preferred Date:* ${date}`);
-  if (timeSlot) lines.push(`*Time Slot:* ${timeSlot}`);
-  if (address) lines.push(`*Doorstep Address:* ${address}`);
-  if (mapsLink) lines.push(`*Google Maps Pin:* ${mapsLink}`);
+  if (name || note || date || timeSlot || address || mapsLink) {
+    lines.push("*Booking Details:*");
+    if (name) lines.push(`• Name: ${name}`);
+    if (note) lines.push(`• Vehicle / Note: ${note}`);
+    if (date) lines.push(`• Preferred Date: ${date}`);
+    if (timeSlot) lines.push(`• Time Slot: ${timeSlot}`);
+    if (address) lines.push(`• Address: ${address}`);
+    if (mapsLink) lines.push(`• Google Maps Pin: ${mapsLink}`);
+  }
 
-  lines.push("", "Please confirm my slot. Thank you!");
-
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  const text = encodeURIComponent(lines.join("\n"));
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }
