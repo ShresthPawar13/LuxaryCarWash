@@ -11,8 +11,8 @@ export const CAR_PACKAGES = [
     name: "Express Family Car Wash",
     description:
       "Fast doorstep exterior snow-foam wash for daily hatchbacks & family sedans to remove dust and road grime right in your parking spot.",
-    price: "₹399",
-    numericPrice: 399,
+    price: "₹400",
+    numericPrice: 400,
     billing: "/ One-time service",
     duration: "30–40 mins",
     image:
@@ -33,8 +33,8 @@ export const CAR_PACKAGES = [
     name: "Standard Car & SUV Sanitization",
     description:
       "Complete inside-and-out care for family SUVs & sedans combining exterior snow foam wash with interior vacuuming and cabin sanitization.",
-    price: "₹599",
-    numericPrice: 599,
+    price: "₹400",
+    numericPrice: 400,
     billing: "/ One-time service",
     duration: "45–55 mins",
     image:
@@ -54,8 +54,8 @@ export const CAR_PACKAGES = [
     name: "Sports & Luxury Car Ceramic Spa",
     description:
       "Showroom-grade detailing for sports cars and luxury vehicles with scratch-free two-bucket foam wash, wax sealant, and leather care.",
-    price: "₹1,299",
-    numericPrice: 1299,
+    price: "₹400",
+    numericPrice: 400,
     billing: "/ Detailing session",
     duration: "75–90 mins",
     image:
@@ -78,8 +78,8 @@ export const BIKE_PACKAGES = [
     name: "Express Scooty Wash",
     description:
       "Quick doorstep snow-foam wash for daily scooties to remove dust, mud, and road grime right in your parking spot.",
-    price: "₹149",
-    numericPrice: 149,
+    price: "₹89",
+    numericPrice: 89,
     billing: "/ One-time service",
     duration: "25–30 mins",
     image: "/images/scooty.avif",
@@ -99,8 +99,8 @@ export const BIKE_PACKAGES = [
     name: "Standard Bike Spa & Chain Care",
     description:
       "Complete doorstep care for daily commuter & street bikes combining snow foam wash, engine degreasing, chain lube, and handlebar sanitization.",
-    price: "₹299",
-    numericPrice: 299,
+    price: "₹89",
+    numericPrice: 89,
     billing: "/ One-time service",
     duration: "40–45 mins",
     image:
@@ -120,8 +120,8 @@ export const BIKE_PACKAGES = [
     name: "Sports Bike Detailing & Wax Coat",
     description:
       "Precision detailing for faired sports bikes with fairing-safe foam wash, chain degrease/lube, and hydrophobic gloss protection.",
-    price: "₹499",
-    numericPrice: 499,
+    price: "₹89",
+    numericPrice: 89,
     billing: "/ Detailing session",
     duration: "55–65 mins",
     image:
@@ -144,8 +144,8 @@ export const SOLAR_PACKAGES = [
     name: "Residential Solar Panel Wash",
     description:
       "De-ionized water & soft non-abrasive brush cleaning for home rooftop solar panels to boost power generation efficiency.",
-    price: "₹499",
-    numericPrice: 499,
+    price: "₹999",
+    numericPrice: 999,
     billing: "/ Up to 5 kW System",
     duration: "40–50 mins",
     image:
@@ -186,82 +186,18 @@ export const SOLAR_PACKAGES = [
     tag: "Quarterly Efficiency Plan",
     name: "Solar Quarterly Cleaning Subscription",
     description:
-      "4 scheduled doorstep solar panel cleanings per year so your rooftop solar plant runs at peak output through summer and winter.",
-    price: "₹1,699",
-    numericPrice: 1699,
-    billing: "/ year (4 cleanings)",
+      "Scheduled doorstep solar panel cleaning so your rooftop solar plant runs at peak output through summer and winter.",
+    price: "₹999",
+    numericPrice: 999,
+    billing: "/ Cleaning visit",
     duration: "Quarterly scheduled visits",
     image:
       "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=900&q=80",
     features: [
-      "4 Complete Doorstep Solar Panel Washes",
+      "Complete Doorstep Solar Panel Wash",
       "Purified spot-free water & soft brush care",
       "Automatic quarterly reminder & priority slot",
       "Ideal for independent houses & societies",
-    ],
-  },
-];
-
-export const OTHERS_PACKAGES = [
-  {
-    id: "others-sofa-spa",
-    category: "Others",
-    tag: "Sofa & Upholstery Care",
-    featured: true,
-    name: "Sofa, Mattress & Carpet Deep Cleaning",
-    description:
-      "Deep vacuum extraction, fabric shampooing, and 180°C steam sanitization to lift stains, dust mites, and allergens from sofas and mattresses.",
-    price: "₹799",
-    numericPrice: 799,
-    billing: "/ Up to 5-Seater Sofa",
-    duration: "60–90 mins",
-    image: "/images/SofaCleaning.jpg",
-    features: [
-      "HEPA dry vacuuming for dust & pet hair",
-      "Fabric-safe foam shampooing & stain lifting",
-      "Wet extraction & fast-dry moisture removal",
-      "Anti-bacterial steam sanitization",
-      "Fresh anti-odor fabric conditioning",
-    ],
-  },
-  {
-    id: "others-home-deep-clean",
-    category: "Others",
-    tag: "Full Home Hygiene",
-    name: "Home Deep Cleaning & Sanitization",
-    description:
-      "Complete residential deep cleaning covering living spaces, kitchen degreasing, bathroom descaling, and full home disinfection.",
-    price: "₹1,499",
-    numericPrice: 1499,
-    billing: "/ 1–2 BHK Home",
-    duration: "2.5–3.5 hours",
-    image:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
-    features: [
-      "Full floor scrubbing & machine mopping",
-      "Kitchen tiles, chimney exterior & slab degreasing",
-      "Bathroom tiles, fittings & sanitaryware descaling",
-      "Window tracks, grills, fans & cobweb removal",
-      "Hospital-grade ULV mist sanitization",
-    ],
-  },
-  {
-    id: "others-sanitization",
-    category: "Others",
-    tag: "Surface Disinfection",
-    name: "Room & High-Touch Surface Sanitization",
-    description:
-      "Non-toxic, kid- and pet-safe ULV fogging and surface disinfection for bedrooms, living rooms, and home offices.",
-    price: "₹499",
-    numericPrice: 499,
-    billing: "/ Full Flat Session",
-    duration: "45 mins",
-    image: "/images/BathroomCleaning.jpg",
-    features: [
-      "Hospital-grade non-toxic ULV mist sanitization",
-      "Door handles, switches, tables & railings wipe",
-      "Living room & bedroom dust vacuuming",
-      "Kitchen counter & sink disinfection",
     ],
   },
 ];
@@ -271,48 +207,40 @@ export const ADDON_SERVICES = [
     id: "seat-cleaning",
     title: "Car Seat Deep Cleaning",
     desc: "Deep-focused shampooing & sanitization to lift embedded dirt and stains from fabric or leather car seats.",
-    price: "₹399",
-    numericPrice: 399,
+    price: "₹400",
+    numericPrice: 400,
     image: "/images/seatcleaning.jpg",
   },
   {
     id: "ac-vent",
     title: "Car AC Vent Steam Sanitization",
     desc: "Removes dust and odor-causing microbes from AC vent ducts for cleaner, healthier cabin air.",
-    price: "₹299",
-    numericPrice: 299,
+    price: "₹400",
+    numericPrice: 400,
     image: "/images/CarVentACCleaning.jpg",
   },
   {
     id: "dashboard-polish",
     title: "Dashboard & Door Trim Polish",
     desc: "Sanitizes and cleans interior car dashboard & door trims with a neat, non-greasy factory matte finish.",
-    price: "₹199",
-    numericPrice: 199,
+    price: "₹400",
+    numericPrice: 400,
     image: "/images/DashboardPolish.jpg",
   },
   {
     id: "headlight-restoration",
     title: "Headlight Restoration (Both)",
     desc: "Improves night visibility and appearance by treating dull, hazy, oxidized outer lens surfaces.",
-    price: "₹899",
-    numericPrice: 899,
+    price: "₹400",
+    numericPrice: 400,
     image: "/images/HeadlightRestoration.jpg",
-  },
-  {
-    id: "sofa-shampoo",
-    title: "Sofa Shampoo & Steam (3-Seater)",
-    desc: "Deep foam shampooing and steam sanitization to lift stains and allergens from living room sofas.",
-    price: "₹499",
-    numericPrice: 499,
-    image: "/images/SofaCleaning.jpg",
   },
   {
     id: "solar-addon-wash",
     title: "Rooftop Solar Panel Quick Rinse",
     desc: "Spot-free purified water rinse for residential solar panels alongside your vehicle wash visit.",
-    price: "₹399",
-    numericPrice: 399,
+    price: "₹999",
+    numericPrice: 999,
     image:
       "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80",
   },
@@ -321,8 +249,8 @@ export const ADDON_SERVICES = [
 export const WORKFLOW_STEPS = [
   {
     step: "01",
-    title: "Pick Car, Bike, Solar or Others",
-    desc: "Select your vehicle wash, solar panel cleaning, or sofa & home care package in one combined Service Cart.",
+    title: "Pick Car, Bike or Solar Cleaning",
+    desc: "Select your vehicle wash or solar panel cleaning package in one combined Service Cart.",
     image:
       "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80",
   },
@@ -335,8 +263,8 @@ export const WORKFLOW_STEPS = [
   },
   {
     step: "03",
-    title: "Relax — DSP comes to you",
-    desc: "Our uniformed DSP specialists arrive at your parking spot or home and deliver a sanitized showroom finish.",
+    title: "Relax — CleanerBuddy comes to you",
+    desc: "Our uniformed CleanerBuddy specialists arrive at your parking spot or rooftop and deliver a spotless finish.",
     image:
       "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=80",
   },
@@ -357,16 +285,16 @@ export const SERVICE_AREAS = [
 
 export const FAQS = [
   {
-    q: "What doorstep services does DSP specialize in?",
-    a: "Doorstep Sanitization Providers (DSP) specializes primarily in doorstep Car Washing and Bike Spa, followed by Solar Panel Cleaning and Others (Sofa Shampooing & Home Sanitization).",
+    q: "What doorstep services does CleanerBuddy specialize in?",
+    a: "CleanerBuddy specializes in doorstep Car Washing (₹400), Bike Spa (₹89), and Solar Panel Cleaning (₹999) across Pune & PCMC.",
   },
   {
     q: "Do you bring your own water, foam, and equipment?",
     a: "Yes! Our mobile team arrives with pressure washers, pH-neutral snow foam, purified solar-cleaning brushes, and sanitization gear. For vehicle washes, we only need a standard power point within 100 ft (we carry a 100-ft extension cable).",
   },
   {
-    q: "Can I book Car, Bike, Solar, and Sofa/Home services together?",
-    a: "Yes! You can add packages across Car, Bike, Solar Cleaning, and Others into the same Service Cart, select your preferred slot and Google Maps location, and send the complete order on WhatsApp in one click.",
+    q: "Can I book Car, Bike, and Solar services together?",
+    a: "Yes! You can add packages across Car, Bike, and Solar Cleaning into the same Service Cart, select your preferred slot and Google Maps location, and send the complete order on WhatsApp in one click.",
   },
   {
     q: "How does your Solar Panel Cleaning protect panel glass?",

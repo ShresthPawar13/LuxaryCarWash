@@ -1,11 +1,11 @@
 export const SERVICES_CATALOG = [
-  // Bike Packages
+  // Bike Packages (All ₹89)
   {
     packageId: "bike-basic",
     category: "bike",
     name: "Basic Bike Wash",
-    priceRange: "₹80 – ₹120",
-    basePrice: 100,
+    priceRange: "₹89",
+    basePrice: 89,
     durationMins: 25,
     includes: ["Exterior water wash", "Shampoo cleaning", "Tyre cleaning", "Microfiber drying"],
   },
@@ -13,8 +13,8 @@ export const SERVICES_CATALOG = [
     packageId: "bike-foam",
     category: "bike",
     name: "Bike Foam Wash",
-    priceRange: "₹120 – ₹200",
-    basePrice: 160,
+    priceRange: "₹89",
+    basePrice: 89,
     durationMins: 35,
     includes: ["Snow foam application", "Deep exterior cleaning", "Tyre & rim cleaning", "Streak-free drying"],
   },
@@ -22,8 +22,8 @@ export const SERVICES_CATALOG = [
     packageId: "bike-spa",
     category: "bike",
     name: "Premium Bike Spa",
-    priceRange: "₹250 – ₹400",
-    basePrice: 300,
+    priceRange: "₹89",
+    basePrice: 89,
     durationMins: 50,
     includes: [
       "Snow foam wash",
@@ -36,8 +36,8 @@ export const SERVICES_CATALOG = [
     packageId: "bike-detailing",
     category: "bike",
     name: "Complete Bike Detailing",
-    priceRange: "₹450 – ₹700",
-    basePrice: 550,
+    priceRange: "₹89",
+    basePrice: 89,
     durationMins: 90,
     includes: [
       "Premium foam wash",
@@ -47,13 +47,13 @@ export const SERVICES_CATALOG = [
     ],
   },
 
-  // Car Packages
+  // Car Packages (All ₹400)
   {
     packageId: "car-basic",
     category: "car",
     name: "Basic Car Wash",
-    priceRange: "₹250 – ₹350",
-    basePrice: 300,
+    priceRange: "₹400",
+    basePrice: 400,
     durationMins: 40,
     includes: ["Exterior wash", "Shampoo cleaning", "Tyre cleaning", "Glass cleaning & drying"],
   },
@@ -61,8 +61,8 @@ export const SERVICES_CATALOG = [
     packageId: "car-foam",
     category: "car",
     name: "Car Foam Wash",
-    priceRange: "₹350 – ₹500",
-    basePrice: 420,
+    priceRange: "₹400",
+    basePrice: 400,
     durationMins: 50,
     includes: ["Thick snow foam wash", "Stubborn dirt removal", "Tyre & wheel arch wash", "Microfiber drying"],
   },
@@ -70,8 +70,8 @@ export const SERVICES_CATALOG = [
     packageId: "car-spa",
     category: "car",
     name: "Premium Car Spa",
-    priceRange: "₹500 – ₹800",
-    basePrice: 650,
+    priceRange: "₹400",
+    basePrice: 400,
     durationMins: 75,
     includes: [
       "Snow foam wash",
@@ -85,8 +85,8 @@ export const SERVICES_CATALOG = [
     packageId: "car-detailing",
     category: "car",
     name: "Ultimate Car Detailing",
-    priceRange: "₹1,500 – ₹3,500",
-    basePrice: 2200,
+    priceRange: "₹400",
+    basePrice: 400,
     durationMins: 180,
     includes: [
       "Complete exterior detailing",
@@ -100,14 +100,30 @@ export const SERVICES_CATALOG = [
     packageId: "car-ceramic",
     category: "car",
     name: "Ceramic Coating Protection",
-    priceRange: "₹15,000 – ₹25,000+",
-    basePrice: 15000,
+    priceRange: "₹400",
+    basePrice: 400,
     durationMins: 480,
     includes: [
       "Multi-stage paint correction",
       "Swirl & minor scratch removal",
       "9H Ceramic protective coating",
       "Water-repellent glass treatment",
+    ],
+  },
+
+  // Solar Panel Cleaning (₹999)
+  {
+    packageId: "solar-cleaning",
+    category: "solar",
+    name: "Solar Panel Cleaning",
+    priceRange: "₹999",
+    basePrice: 999,
+    durationMins: 60,
+    includes: [
+      "Soft-bristle rooftop panel brushing",
+      "De-ionized water rinse",
+      "Bird dropping & dust removal",
+      "Frame & mount wipe-down",
     ],
   },
 ];

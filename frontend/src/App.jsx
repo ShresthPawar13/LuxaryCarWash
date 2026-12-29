@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   ExternalLink,
+  Phone,
 } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -23,19 +24,20 @@ import { buildWhatsAppBookingUrl } from "./utils/whatsapp";
 import { useAuth } from "./context/AuthContext";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const PHONE_RAW = "919876543210"; // Replace with client's real phone number
 
 const QUICK_ANSWERS = [
   {
     q: "How does the 6th Wash Free offer work?",
-    a: "Every completed wash booked with your account adds +1 to your loyalty counter. On your 6th wash, your basic exterior wash is 100% free!",
+    a: "Every completed wash booked with your account adds +1 to your loyalty counter. On your 6th wash, your basic exterior wash is free!",
   },
   {
     q: "Which areas in Pune do you serve?",
-    a: "We provide doorstep car & bike wash across Pune & PCMC—including Wagholi, Kharadi, Viman Nagar, Wakad, Baner, Hinjewadi, and Hadapsar.",
+    a: "We provide doorstep car wash, bike wash, and rooftop solar panel cleaning across Pune & PCMC—including Wagholi, Kharadi, Viman Nagar, Wakad, Baner, Hinjewadi, and Hadapsar.",
   },
   {
     q: "Do you bring water and electricity?",
-    a: "Yes! Our mobile unit carries pressurized water tanks and power backup—you only need to provide parking access.",
+    a: "Yes! Our mobile unit carries pressurized water tanks and power backup—you only need to provide parking or roof access.",
   },
 ];
 
@@ -170,7 +172,7 @@ export default function App() {
   };
 
   const handleBookingSubmit = (bookingPayload) => {
-    console.log("DSP Booking Payload:", bookingPayload);
+    console.log("CleanerBuddy Booking Payload:", bookingPayload);
     // Clear active user's cart after booking is submitted
     setSelectedPackages([]);
     setSelectedAddons([]);
@@ -259,9 +261,9 @@ export default function App() {
         <FaqSection />
       </main>
 
-      <Footer />
+      <Footer onOpenCart={() => setCartOpen(true)} />
 
-      {/* Floating Bottom Cart Pill + Interactive DSP Support & Booking Desk */}
+      {/* Floating Bottom Cart Pill + Stacked WhatsApp & Call Buttons */}
       <div className="fixed right-5 bottom-5 z-30 flex flex-col items-end gap-3">
         <AnimatePresence>
           {whatsappMenuOpen && (
@@ -284,7 +286,7 @@ export default function App() {
                       </button>
                     )}
                     <span className="text-sm font-extrabold">
-                      {deskView === "menu" ? "DSP Quick Desk" : "Ask DSP Support"}
+                      {deskView === "menu" ? "CleanerBuddy Desk" : "Ask CleanerBuddy"}
                     </span>
                   </div>
                   <button
@@ -345,10 +347,10 @@ export default function App() {
 
               {/* View 2: Interactive In-App Support & FAQ */}
               {deskView === "support" && (
-                <div className="max-h-96 overflow-y-auto p-3.5 space-y-3">
+                <div className="max-h-96 space-y-3 overflow-y-auto p-3.5">
                   {/* Instant FAQ Chips */}
                   <div className="space-y-1.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                       Instant Answers
                     </p>
                     {QUICK_ANSWERS.map((item, idx) => (
@@ -389,7 +391,7 @@ export default function App() {
                     </div>
                   ) : (
                     <form onSubmit={handleSupportSubmit} className="space-y-2 border-t border-slate-100 pt-2.5">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                         Send Us a Message
                       </p>
                       <input
@@ -411,7 +413,7 @@ export default function App() {
                       <textarea
                         rows={2}
                         required
-                        placeholder="How can we help with your car/bike?"
+                        placeholder="How can we help with your car, bike, or solar panels?"
                         value={supportForm.message}
                         onChange={(e) => setSupportForm({ ...supportForm, message: e.target.value })}
                         className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-emerald-600 focus:outline-none"
@@ -431,7 +433,7 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-end gap-3">
           <AnimatePresence>
             {cartCount > 0 && (
               <motion.button
@@ -455,30 +457,43 @@ export default function App() {
             )}
           </AnimatePresence>
 
-          <div className="relative">
-            {!whatsappMenuOpen && (
-              <motion.span
-                animate={{ scale: [1, 1.35, 1], opacity: [0.55, 0, 0.55] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                className="pointer-events-none absolute inset-0 rounded-full bg-emerald-500"
-              />
-            )}
-            <motion.button
+          {/* Stacked Floating WhatsApp & Call Buttons */}
+          <div className="flex flex-col items-center gap-2.5">
+            <div className="relative">
+              {!whatsappMenuOpen && (
+                <motion.span
+                  animate={{ scale: [1, 1.35, 1], opacity: [0.55, 0, 0.55] }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                  className="pointer-events-none absolute inset-0 rounded-full bg-emerald-500"
+                />
+              )}
+              <motion.button
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  setWhatsappMenuOpen((prev) => !prev);
+                  setDeskView("menu");
+                }}
+                aria-label="CleanerBuddy Quick Desk"
+                className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-emerald-600 text-white shadow-xl transition hover:bg-emerald-700"
+              >
+                {whatsappMenuOpen ? (
+                  <X className="h-5 w-5" />
+                ) : (
+                  <MessageCircle className="h-6 w-6" />
+                )}
+              </motion.button>
+            </div>
+
+            <motion.a
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => {
-                setWhatsappMenuOpen((prev) => !prev);
-                setDeskView("menu");
-              }}
-              aria-label="DSP Quick Desk"
-              className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-emerald-600 text-white shadow-xl transition hover:bg-emerald-700"
+              href={`tel:+${PHONE_RAW}`}
+              aria-label="Call CleanerBuddy"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-xl transition hover:bg-blue-700"
             >
-              {whatsappMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <MessageCircle className="h-6 w-6" />
-              )}
-            </motion.button>
+              <Phone className="h-5 w-5" />
+            </motion.a>
           </div>
         </div>
       </div>

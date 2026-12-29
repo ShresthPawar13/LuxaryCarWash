@@ -1,6 +1,5 @@
 ﻿import { useState } from "react";
 import { Menu, X, ShoppingBag, User, LogOut } from "lucide-react";
-import DspLogo from "./DspLogo";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar({ cartCount, onOpenCart, onOpenAuth }) {
@@ -20,17 +19,21 @@ export default function Navbar({ cartCount, onOpenCart, onOpenAuth }) {
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
       {/* Clean Top Announcement Bar */}
       <div className="border-b border-slate-100 bg-sky-50/90 px-3 py-1.5 text-center text-[11px] font-medium text-slate-700 sm:px-4 sm:text-xs">
-        Doorstep Car &amp; Bike Wash + Sanitization &bull; Serving Pune &amp; PCMC &bull; 6th Wash Free
+        Doorstep Car, Bike &amp; Solar Panel Cleaning &bull; Serving Pune &amp; PCMC &bull; 6th Wash Free
       </div>
 
       {/* Main Navigation Row */}
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
         <a
           href="#"
-          aria-label="Doorstep Sanitization Providers Home"
+          aria-label="CleanerBuddy Home"
           className="min-w-0 shrink overflow-hidden"
         >
-          <DspLogo variant="compact" />
+          <img
+            src="/images/CleanerBuddy.jpeg"
+            alt="CleanerBuddy"
+            className="h-10 w-auto object-contain sm:h-11"
+          />
         </a>
 
         <nav className="hidden items-center gap-6 lg:flex">
